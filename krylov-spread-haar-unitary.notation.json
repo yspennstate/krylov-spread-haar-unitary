@@ -1,0 +1,927 @@
+{
+  "labels": {
+    "nt:A": [
+      "5",
+      "8",
+      "section*.62"
+    ],
+    "nt:B": [
+      "3.1",
+      "6",
+      "section*.38"
+    ],
+    "nt:Bs": [
+      "5",
+      "9",
+      "section*.67"
+    ],
+    "nt:C": [
+      "2",
+      "2",
+      "section*.7"
+    ],
+    "nt:Cf": [
+      "2",
+      "2",
+      "section*.9"
+    ],
+    "nt:Delta": [
+      "5",
+      "8",
+      "section*.65"
+    ],
+    "nt:F": [
+      "2.1",
+      "3",
+      "section*.20"
+    ],
+    "nt:FM": [
+      "5",
+      "8",
+      "section*.57"
+    ],
+    "nt:Fio": [
+      "5",
+      "8",
+      "section*.61"
+    ],
+    "nt:G": [
+      "4",
+      "6",
+      "section*.43"
+    ],
+    "nt:Gamma": [
+      "6",
+      "10",
+      "section*.74"
+    ],
+    "nt:H": [
+      "2.1",
+      "3",
+      "section*.28"
+    ],
+    "nt:IJ": [
+      "4",
+      "7",
+      "section*.51"
+    ],
+    "nt:Ie": [
+      "4",
+      "7",
+      "section*.50"
+    ],
+    "nt:J": [
+      "6",
+      "10",
+      "section*.72"
+    ],
+    "nt:Jlim": [
+      "6",
+      "10",
+      "section*.78"
+    ],
+    "nt:Jom": [
+      "6",
+      "10",
+      "section*.81"
+    ],
+    "nt:K": [
+      "5",
+      "8",
+      "section*.58"
+    ],
+    "nt:Lambda": [
+      "2.1",
+      "3",
+      "section*.22"
+    ],
+    "nt:Li": [
+      "6",
+      "10",
+      "section*.75"
+    ],
+    "nt:Ls": [
+      "6",
+      "10",
+      "section*.76"
+    ],
+    "nt:M": [
+      "5",
+      "8",
+      "section*.56"
+    ],
+    "nt:N": [
+      "2",
+      "2",
+      "section*.1"
+    ],
+    "nt:PNf": [
+      "2",
+      "3",
+      "section*.15"
+    ],
+    "nt:Pf": [
+      "2.3",
+      "3",
+      "section*.31"
+    ],
+    "nt:Phi": [
+      "2.1",
+      "3",
+      "section*.27"
+    ],
+    "nt:PhiN": [
+      "2",
+      "7",
+      "section*.54"
+    ],
+    "nt:Pm": [
+      "3",
+      "6",
+      "section*.39"
+    ],
+    "nt:Psi": [
+      "6",
+      "10",
+      "section*.82"
+    ],
+    "nt:Q": [
+      "3",
+      "5",
+      "section*.36"
+    ],
+    "nt:R": [
+      "5",
+      "8",
+      "section*.60"
+    ],
+    "nt:Sm": [
+      "3",
+      "6",
+      "section*.40"
+    ],
+    "nt:VNf": [
+      "2",
+      "3",
+      "section*.16"
+    ],
+    "nt:Vdev": [
+      "2.5",
+      "5",
+      "section*.34"
+    ],
+    "nt:W": [
+      "2.1",
+      "3",
+      "section*.26"
+    ],
+    "nt:Wo": [
+      "6",
+      "10",
+      "section*.79"
+    ],
+    "nt:XiI": [
+      "6",
+      "10",
+      "section*.77"
+    ],
+    "nt:Xio": [
+      "6",
+      "10",
+      "section*.80"
+    ],
+    "nt:Xl": [
+      "2.1",
+      "3",
+      "section*.21"
+    ],
+    "nt:Zi": [
+      "2",
+      "7",
+      "section*.55"
+    ],
+    "nt:Zs": [
+      "2.1",
+      "3",
+      "section*.24"
+    ],
+    "nt:ak": [
+      "2",
+      "2",
+      "section*.5"
+    ],
+    "nt:alpha": [
+      "4",
+      "7",
+      "section*.45"
+    ],
+    "nt:betam": [
+      "6",
+      "9",
+      "section*.70"
+    ],
+    "nt:bm": [
+      "3",
+      "6",
+      "section*.41"
+    ],
+    "nt:c": [
+      "2.1",
+      "3",
+      "section*.30"
+    ],
+    "nt:cbar": [
+      "2",
+      "3",
+      "section*.17"
+    ],
+    "nt:chi": [
+      "4",
+      "7",
+      "section*.48"
+    ],
+    "nt:ckj": [
+      "3",
+      "5",
+      "section*.35"
+    ],
+    "nt:delta": [
+      "6",
+      "9",
+      "section*.69"
+    ],
+    "nt:dt": [
+      "1",
+      "4",
+      "section*.33"
+    ],
+    "nt:ek": [
+      "2",
+      "2",
+      "section*.4"
+    ],
+    "nt:ell": [
+      "6",
+      "9",
+      "section*.68"
+    ],
+    "nt:eta": [
+      "6",
+      "9",
+      "section*.71"
+    ],
+    "nt:fk": [
+      "2",
+      "2",
+      "section*.8"
+    ],
+    "nt:g": [
+      "4.1",
+      "7",
+      "section*.49"
+    ],
+    "nt:gN": [
+      "6",
+      "11",
+      "section*.83"
+    ],
+    "nt:gf": [
+      "2.3",
+      "3",
+      "section*.32"
+    ],
+    "nt:ghat": [
+      "4",
+      "7",
+      "section*.53"
+    ],
+    "nt:ip": [
+      "2",
+      "2",
+      "section*.3"
+    ],
+    "nt:kappa": [
+      "5",
+      "8",
+      "section*.64"
+    ],
+    "nt:lambda": [
+      "5.1",
+      "8",
+      "section*.59"
+    ],
+    "nt:mu": [
+      "2.1",
+      "3",
+      "section*.29"
+    ],
+    "nt:muN": [
+      "2",
+      "2",
+      "section*.11"
+    ],
+    "nt:nu": [
+      "3",
+      "6",
+      "section*.37"
+    ],
+    "nt:omega": [
+      "6",
+      "10",
+      "section*.73"
+    ],
+    "nt:parc": [
+      "5",
+      "8",
+      "section*.63"
+    ],
+    "nt:psi": [
+      "2",
+      "2",
+      "section*.2"
+    ],
+    "nt:qj": [
+      "2",
+      "3",
+      "section*.14"
+    ],
+    "nt:qs": [
+      "2.1",
+      "3",
+      "section*.25"
+    ],
+    "nt:r": [
+      "4",
+      "6",
+      "section*.42"
+    ],
+    "nt:rho": [
+      "4",
+      "7",
+      "section*.46"
+    ],
+    "nt:spec": [
+      "4",
+      "7",
+      "section*.44"
+    ],
+    "nt:t": [
+      "2",
+      "2",
+      "section*.6"
+    ],
+    "nt:tau": [
+      "2",
+      "2",
+      "section*.10"
+    ],
+    "nt:u": [
+      "2.1",
+      "3",
+      "section*.23"
+    ],
+    "nt:varphi": [
+      "4",
+      "7",
+      "section*.47"
+    ],
+    "nt:vj": [
+      "2",
+      "3",
+      "section*.12"
+    ],
+    "nt:vsf": [
+      "5",
+      "9",
+      "section*.66"
+    ],
+    "nt:wj": [
+      "2",
+      "3",
+      "section*.13"
+    ],
+    "nt:xi": [
+      "2.1",
+      "3",
+      "section*.19"
+    ],
+    "nt:xj": [
+      "4",
+      "7",
+      "section*.52"
+    ],
+    "nt:yj": [
+      "2.1",
+      "3",
+      "section*.18"
+    ],
+    "sec:continuity": [
+      "6",
+      "9",
+      "section.6"
+    ],
+    "sec:finite": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:limits": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:numerics": [
+      "2.3",
+      "4",
+      "subsection.2.3"
+    ],
+    "sec:objects": [
+      "2.1",
+      "3",
+      "subsection.2.1"
+    ],
+    "sec:resolvent": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "sec:results": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "sec:statements": [
+      "2.2",
+      "3",
+      "subsection.2.2"
+    ]
+  },
+  "pdf": "f39ddd7fce02e080c03db54b19860bf4f12c8af87c227830a0b31ef3170983f7",
+  "review": {
+    "items": {
+      "70:C_{1_B}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 10
+      },
+      "70:G_0": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 44
+      },
+      "70:G_m": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 44
+      },
+      "70:I_0": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 52
+      },
+      "70:I_{n+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 52
+      },
+      "70:J_{n+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 52
+      },
+      "70:L": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 77
+      },
+      "70:L^2": {
+        "reason": "standard space of square integrable random variables",
+        "row": 0
+      },
+      "70:N^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 2
+      },
+      "70:O": {
+        "reason": "standard big order symbol for error terms",
+        "row": 0
+      },
+      "70:P": {
+        "reason": "subsequential limit and probability, local to their context",
+        "row": 0
+      },
+      "70:P_{N,1_B}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 16
+      },
+      "70:S_{m+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 41
+      },
+      "70:T": {
+        "reason": "upper end of a time window, local to one proof",
+        "row": 0
+      },
+      "70:U^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 3
+      },
+      "70:U^s": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 3
+      },
+      "70:U^t": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 3
+      },
+      "70:U^{t+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 3
+      },
+      "70:W^\\omega": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 82
+      },
+      "70:W^{\\omega_n}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 82
+      },
+      "70:W_s": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 27
+      },
+      "70:X": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 25
+      },
+      "70:Z^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 25
+      },
+      "70:Z_0": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 25
+      },
+      "70:Z_u": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 80
+      },
+      "70:Z_{i+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 57
+      },
+      "70:\\C^N": {
+        "reason": "standard complex vector space of the stated dimension",
+        "row": 0
+      },
+      "70:\\Delta^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 67
+      },
+      "70:\\E": {
+        "reason": "expectation over the random matrix, standard probability notation",
+        "row": 0
+      },
+      "70:\\Var": {
+        "reason": "standard variance of a random variable here",
+        "row": 0
+      },
+      "70:\\Var_{q_j}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 17
+      },
+      "70:\\Xi'": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 83
+      },
+      "70:\\Xi_{\\omega_n}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 83
+      },
+      "70:\\Z": {
+        "reason": "standard symbol for the set of integers",
+        "row": 0
+      },
+      "70:\\abs": {
+        "reason": "modulus or cardinality, standard mathematical notation",
+        "row": 0
+      },
+      "70:\\alpha": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 46
+      },
+      "70:\\alpha_k": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 46
+      },
+      "70:\\alpha_m": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 46
+      },
+      "70:\\alpha_n": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 46
+      },
+      "70:\\alpha_{N-1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 46
+      },
+      "70:\\alpha_{k-1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 46
+      },
+      "70:\\barF": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 59
+      },
+      "70:\\chi_n": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 49
+      },
+      "70:\\chi_{N-1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 49
+      },
+      "70:\\chi_{j+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 49
+      },
+      "70:\\chi_{n+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 49
+      },
+      "70:\\hatg": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 54
+      },
+      "70:\\mathcalK_{m+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 40
+      },
+      "70:\\mathrm{Beta}": {
+        "reason": "standard name of the Beta probability distribution",
+        "row": 0
+      },
+      "70:\\mathsfP_{m+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 40
+      },
+      "70:\\norm": {
+        "reason": "standard norm of a vector or a function",
+        "row": 0
+      },
+      "70:\\operatorname{span}": {
+        "reason": "standard linear span of the listed vectors",
+        "row": 0
+      },
+      "70:\\phi": {
+        "reason": "rotation angle averaged over, local to proofs",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "the usual circle constant, standard mathematical notation",
+        "row": 0
+      },
+      "70:\\pi^2": {
+        "reason": "square of the circle constant in an elementary bound",
+        "row": 0
+      },
+      "70:\\re": {
+        "reason": "standard real part of a complex number",
+        "row": 0
+      },
+      "70:\\rho_j^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 47
+      },
+      "70:\\rho_k": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 47
+      },
+      "70:\\rho_n": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 47
+      },
+      "70:\\tau'": {
+        "reason": "second rescaled time in a difference, local use",
+        "row": 0
+      },
+      "70:\\tau^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 12
+      },
+      "70:\\theta_j": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 13
+      },
+      "70:\\theta_l": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 13
+      },
+      "70:\\varepsilon": {
+        "reason": "small positive number fixed inside one sentence only",
+        "row": 0
+      },
+      "70:\\varepsilon^2": {
+        "reason": "square of the small positive number used locally",
+        "row": 0
+      },
+      "70:\\varphi_m": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 48
+      },
+      "70:\\varphi_n": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 48
+      },
+      "70:\\varphi_t": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 48
+      },
+      "70:a": {
+        "reason": "positive gap assumed for contradiction inside one proof",
+        "row": 0
+      },
+      "70:a_m": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 7
+      },
+      "70:c_{kl}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 37
+      },
+      "70:d": {
+        "reason": "differential sign in integrals and stochastic equations",
+        "row": 0
+      },
+      "70:d_m": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 52
+      },
+      "70:d_t^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 34
+      },
+      "70:e^{-\\Lambda/N}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 23
+      },
+      "70:e^{-\\Lambda\\tau}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 12
+      },
+      "70:e^{-\\Lambdat/N}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 23
+      },
+      "70:e^{-\\Lambdau}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 23
+      },
+      "70:e^{-i\\theta}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 60
+      },
+      "70:e^{L_u}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 80
+      },
+      "70:e^{i\\omega/N}": {
+        "reason": "small rotation by the frequency over the size, local use",
+        "row": 0
+      },
+      "70:e^{i\\omega_nu}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 75
+      },
+      "70:e^{i\\omegau}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 83
+      },
+      "70:e^{i\\phi}": {
+        "reason": "rotation phase applied to the unitary, local use",
+        "row": 0
+      },
+      "70:e^{i\\vartheta}": {
+        "reason": "limiting phase along a subsequence, local to one proof",
+        "row": 0
+      },
+      "70:e^{ix}": {
+        "reason": "rotation by a real shift, local to one proof",
+        "row": 0
+      },
+      "70:e_t": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 5
+      },
+      "70:f_k^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 9
+      },
+      "70:f_m": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 9
+      },
+      "70:f_{m+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 9
+      },
+      "70:g": {
+        "reason": "density of a functional, local to one proof",
+        "row": 0
+      },
+      "70:g_0": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 50
+      },
+      "70:g_m": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 50
+      },
+      "70:g_{j+1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 50
+      },
+      "70:h^2": {
+        "reason": "square of the local test function used once",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "imaginary unit, standard mathematical notation in exponents",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "summation index running over eigenvalues or coefficients",
+        "row": 0
+      },
+      "70:l": {
+        "reason": "summation index running over the eigenvalues here",
+        "row": 0
+      },
+      "70:m": {
+        "reason": "integer index fixing how many Krylov vectors are used",
+        "row": 0
+      },
+      "70:n": {
+        "reason": "integer index used in a recursion or a power",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "standard little order symbol for error terms",
+        "row": 0
+      },
+      "70:r^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 43
+      },
+      "70:r^{-2}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 43
+      },
+      "70:r^{2k}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 43
+      },
+      "70:s": {
+        "reason": "continuous or integer time variable inside one formula",
+        "row": 0
+      },
+      "70:s'": {
+        "reason": "second summation time index, local to one proof",
+        "row": 0
+      },
+      "70:t'": {
+        "reason": "second integer time in a difference, local use",
+        "row": 0
+      },
+      "70:u^n": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 24
+      },
+      "70:w_j^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 14
+      },
+      "70:w_l": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 14
+      },
+      "70:x_0": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 53
+      },
+      "70:x_N": {
+        "reason": "sequence of starting points in one lemma, local",
+        "row": 0
+      },
+      "70:x_k": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 53
+      },
+      "70:y": {
+        "reason": "auxiliary vector defined and used inside one proof",
+        "row": 0
+      },
+      "70:z^2": {
+        "reason": "square of the local point of the disc in one step",
+        "row": 0
+      }
+    },
+    "source": "2c33c5eb490fc8e774eb14800df845bd5ddba4707fb5e51d1d426bcfe8ee77f3"
+  },
+  "source": "2c33c5eb490fc8e774eb14800df845bd5ddba4707fb5e51d1d426bcfe8ee77f3",
+  "version": "1.0"
+}

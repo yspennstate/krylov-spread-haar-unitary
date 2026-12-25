@@ -1,0 +1,473 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,graphicx,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\pdflinkmargin=0pt
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cR}{\mathcal{I}}
+
+\title[Krylov spread of a Haar unitary]{Krylov spread of a Haar random unitary at the Heisenberg time}
+\author{Yitzchak Shmalo}
+\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{Primary 81Q50; Secondary 60B20, 42C05}
+\keywords{Krylov complexity, spread complexity, circular unitary ensemble, Verblunsky coefficients, Floquet dynamics, sine process}
+
+\begin{document}
+
+\begin{abstract}
+Let $U$ be a Haar random unitary of size $N$ and $\psi$ a unit vector. The Krylov, or spread, complexity $C(t)$ is the mean position of $U^t\psi$ in the orthonormal basis built from $\psi,U\psi,U^2\psi,\dots$. We prove that at times $t=\tau N$, of the order of the Heisenberg time, the average of $C(t)/N$ has a continuous limit $c(\tau)$, with $\tau-\tau^2\le c(\tau)\le\tau$, and we give its Laplace transform through the sine process and a diffusion in the unit disc. For every $N$ the squared deviation of the average of $C(t)/N$ from its long time value, summed over all integer times, is at most $N/4$. Hence the limits of large size and long time commute, and $c(\tau)$ tends to the long time value of the large system, for which Medina-Guerra, Gornyi and Gefen obtained $0.3762$, below the value $1/2$ of a uniformly spread state.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A state $\psi$ that evolves under repeated application of a unitary $U$ explores the directions $\psi,U\psi,U^2\psi,\dots$ one after the other. Orthonormalising this sequence gives the Krylov basis, read as the sites of a chain, and the mean position of $U^t\psi$ on the chain is the spread complexity of Balasubramanian, Caputa, Magan and Wu \cite{BCMW}. It is one of the quantities proposed to describe the growth of complexity after a system has thermalised \cite{StanfordSusskind,Susskind}. For a chaotic system one expects a curve that grows while $t$ is small compared with the dimension $N$, the Heisenberg time, and then settles. We determine this curve for the most symmetric chaotic model, a Haar random $U$, which is the circular unitary ensemble.
+
+The result is that for every $\tau\ge0$
+\[
+c(\tau)=\lim_{N\to\infty}\frac{\E\,C(\lfloor\tau N\rfloor)}{N}
+\]
+exists and is a continuous function of $\tau$ (\cref{thm:curve}). The curve starts with slope one and obeys $\tau-\tau^2\le c(\tau)\le\tau$. The reason for this is a ballistic front: one step in time moves the state at most one site further, so at time $t$ it occupies the sites $0,\dots,t$, and the average weight that sits exactly at the front $t$ is $1-t/N$ (\cref{prop:front}). The front disappears at the Heisenberg time. The limit is described by a Laplace transform in $\tau$ which involves two universal objects: the sine process, through the spectrum seen near one point, and a diffusion in the unit disc, through the recursion coefficients of the chain.
+
+The second result holds for each $N$ and is elementary. If $\bar c_N$ is the long time average of $\E\,C(t)/N$, then
+\[
+\sum_{t\in\Z}\Bigl|\frac{\E\,C(t)}{N}-\bar c_N\Bigr|^2\le\frac N4
+\]
+(\cref{thm:finite}). The average curve therefore differs from its long time value by $\varepsilon$ or more at no more than $N/(4\varepsilon^2)$ integer times. In the rescaled time $\tau$ this is a square integrable deviation, and together with the one sided bound $C(t+1)\le C(t)+1$ it shows that $c(\tau)$ converges to $\lim\bar c_N$ as $\tau\to\infty$ (\cref{thm:plateau}). The long time value of the large system is therefore already reached on the time scale $N$.
+
+Medina-Guerra, Gornyi and Gefen \cite{MGG} computed the long time value for the circular ensembles; for the unitary case $\bar c_N\to0.3762$. A state spread uniformly over the chain would give $1/2$, so the initial state is remembered for ever in the way the chain is occupied. Their work also gives the eigenvector profile behind this value. It concerns the infinite time average, while the statements above concern the times of order $N$ at which it is reached. For a different model, in which an independent Haar unitary is applied at each step, the growth is linear at first and saturates at half the dimension \cite{SBN}; here the same $U$ is applied each time. The Krylov construction for periodically driven systems was studied in \cite{NS,SMC}, and the spread of states under random matrix Hamiltonians in \cite{BCMW,EJX}.
+
+The limit is obtained from the resolvent $(1-rU)^{-1}\psi$ written in the Krylov basis. Up to a common prefactor, the modulus of its $k$th component is a product of $k$ factors, one for each of the first $k$ recursion coefficients of the chain, and the coefficients are independent \cite{KN}. When $r^2=e^{-\Lambda/N}$ and $k$ is near $uN$, the factors multiply to an exponential functional of a diffusion, while all the remaining coefficients enter only through one initial value, which depends on the spectrum near a single point and hence on the sine process. Continuity is proved by comparing the resolvent at $r$ and at $re^{i\omega/N}$: for large $\omega$ the two are driven by nearly independent noise and initial values. The bound at finite $N$ uses only the orthonormality of the eigenvectors and of the basis, the independence of the spectral weights from the eigenvalues, and the fact that pairs of eigenvalues are no denser than pairs of independent points.
+
+\Cref{sec:results} states the results and \cref{sec:numerics} shows the curve at finite $N$. \Cref{sec:finite} proves the bound for finite $N$, \cref{sec:resolvent,sec:limits} derive the Laplace formula, \cref{sec:continuity} proves continuity and convergence at every time, \cref{sec:plateau} treats the plateau and the front, and \cref{sec:open} lists some questions.
+
+\section{Setting and results}\label{sec:results}
+
+Let $U$ be distributed by Haar measure on the unitary group \phantomsection\label{nt:N}$U(N)$ and let \phantomsection\label{nt:psi}$\psi\in\C^N$ be a fixed unit vector. The inner product \phantomsection\label{nt:ip}$\ip{\cdot}{\cdot}$ is linear in its second argument. Almost surely the vectors $\psi,U\psi,\dots,U^{N-1}\psi$ are linearly independent; let \phantomsection\label{nt:ek}$(e_k)_{0\le k<N}$ be their Gram--Schmidt orthonormalisation, the Krylov basis, and put \phantomsection\label{nt:ak}$a_k(t)=\ip{e_k}{U^t\psi}$ for \phantomsection\label{nt:t}$t\in\Z$. Then $\sum_k\abs{a_k(t)}^2=1$, and the spread complexity is \phantomsection\label{nt:C}$C(t)=\sum_kk\,\abs{a_k(t)}^2$. More generally, for a real function $f$ on $[0,1]$ we write \phantomsection\label{nt:fk}$f_k=f(k/N)$ and \phantomsection\label{nt:Cf}$C_f(t)=\sum_kf_k\abs{a_k(t)}^2$, so that $C/N=C_f$ for $f(u)=u$. For a time \phantomsection\label{nt:tau}$\tau$ in units of $N$ the averaged position distribution is the probability measure
+\phantomsection\label{nt:muN}\[
+\mu_{N,\tau}=\E\sum_{k=0}^{N-1}\abs{a_k(\lfloor\tau N\rfloor)}^2\,\delta_{k/N},\qquad\tau\ge0 .
+\]
+
+Let \phantomsection\label{nt:vj}$v_j$ and $e^{i\theta_j}$ be the eigenvectors and eigenvalues of $U$, let \phantomsection\label{nt:wj}$w_j=\abs{\ip{v_j}{\psi}}^2$ be the spectral weights and \phantomsection\label{nt:qj}$q_j(k)=\abs{\ip{e_k}{v_j}}^2$. The long time average of $\E\,C_f(t)$ is
+\phantomsection\label{nt:PNf}\[
+P_{N,f}=\E\sum_jw_j\,\E_{q_j}f,\qquad \E_{q_j}f=\sum_kf_kq_j(k),
+\]
+and we also use \phantomsection\label{nt:VNf}$V_{N,f}=\E\sum_jw_j\Var_{q_j}f$, the variance of $f$ under $q_j$. For $f(u)=u$ we write \phantomsection\label{nt:cbar}$\bar c_N=P_{N,f}$.
+
+\subsection{The objects in the limit}\label{sec:objects}
+Let \phantomsection\label{nt:yj}$\{y_j\}$ be the points of the sine process of density one and let \phantomsection\label{nt:xi}$\xi_j$ be independent exponential variables of mean one. For $\lambda>0$ the limit \phantomsection\label{nt:F}$F_\lambda$ in
+\begin{equation}\label{eq:Flambda}
+F_\lambda=\lim_{R\to\infty}\sum_{\abs{y_j}<R}\frac{4\xi_j}{\lambda+4\pi iy_j}
+\end{equation}
+exists in $L^2$ (\cref{lem:initial}). Put \phantomsection\label{nt:Xl}$X_\lambda=\abs{(F_\lambda-1)/(F_\lambda+1)}^2$, a random variable with values in $[0,1)$. For \phantomsection\label{nt:Lambda}$\Lambda>0$, \phantomsection\label{nt:u}$u\in[0,1)$ and $x\in[0,1)$ let \phantomsection\label{nt:Zs}$Z$ solve, for $0\le s\le u$,
+\begin{equation}\label{eq:sde}
+dZ_s=\frac{dW_s-Z_s^2\,d\overline{W_s}}{\sqrt{q_s}}-Z_s\Bigl(\frac1{q_s}+\frac\Lambda2\Bigr)ds,\qquad q_s=1-u+s,\qquad Z_0=\sqrt x,
+\end{equation}
+where \phantomsection\label{nt:qs}$q_s$ is the fraction shown and \phantomsection\label{nt:W}$W$ is a complex Brownian motion, $\E\abs{W_s}^2=s$ and $\E W_s^2=0$. The solution stays in the unit disc (\cref{lem:diffusion}). Define
+\phantomsection\label{nt:Phi}\[
+\Phi_\Lambda(u,x)=\E\exp\Bigl(-\Lambda\int_0^u\frac{\abs{Z_s}^2}{1-\abs{Z_s}^2}\,ds\Bigr)
+\]
+and the function \phantomsection\label{nt:H}$H$ given by
+\begin{equation}\label{eq:H}
+H(u,\Lambda)=e^{-\Lambda u}\,\E\Bigl[\frac{\Phi_\Lambda(u,X)}{1-X}\Bigr],\qquad X=X_{\Lambda(1-u)},
+\end{equation}
+where $X$ is independent of $W$.
+
+\subsection{Statements}\label{sec:statements}
+
+\begin{theorem}[The curve at times of order $N$]\label{thm:curve}
+There are probability measures \phantomsection\label{nt:mu}$\mu_\tau$ on $[0,1]$, $\tau\ge0$, such that $\mu_{N,\tau}\to\mu_\tau$ weakly for every $\tau$, locally uniformly in $\tau$, and $\tau\mapsto\mu_\tau$ is weakly continuous. In particular $\E\,C(\lfloor\tau N\rfloor)/N$ converges to the continuous function \phantomsection\label{nt:c}$c(\tau)=\int u\,\mu_\tau(du)$. For every $\Lambda>0$, as measures in $u$,
+\begin{equation}\label{eq:laplace}
+\int_0^\infty e^{-\Lambda\tau}\,\mu_\tau(du)\,d\tau=H(u,\Lambda)\,du .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Every $N$]\label{thm:finite}
+For every $f$,
+\[
+\sum_{t\in\Z}\bigl|\E\,C_f(t)-P_{N,f}\bigr|^2\le N\,V_{N,f}.
+\]
+For $f(u)=u$ the right side is at most $N/4$. The inequality holds for any orthonormal basis $(e_k)$ that depends measurably on $U$. In particular $\E\,C_f(t)\to P_{N,f}$ as $\abs t\to\infty$.
+\end{theorem}
+
+\begin{theorem}[The plateau]\label{thm:plateau}
+For every continuous $f$ on $[0,1]$ the limit \phantomsection\label{nt:Pf}$P_f=\lim_NP_{N,f}$ exists and \phantomsection\label{nt:gf}$g_f(\tau)=\int f\,d\mu_\tau$ tends to $P_f$ as $\tau\to\infty$. Thus
+\[
+\lim_{\tau\to\infty}\lim_{N\to\infty}\E\,C_f(\lfloor\tau N\rfloor)=\lim_{N\to\infty}\lim_{t\to\infty}\E\,C_f(t),
+\]
+and $\mu_\tau$ converges weakly to the limit of the long time average position distributions. If $f(u)=u^n$, then $\int_0^\infty\abs{g_f(\tau)-P_f}^2d\tau\le\liminf_NV_{N,f}$.
+\end{theorem}
+
+The number $P_f$ for $f(u)=u$ is the plateau of the spread complexity. Its value, $0.3762$, is computed in \cite{MGG} through a continuum approximation of the eigenvectors. \Cref{thm:plateau} gives the existence of the limit independently of that computation.
+
+\begin{proposition}[Front, elementary bounds, negative times]\label{prop:front}
+Let $\rho_j$ be as in \cref{sec:resolvent}.
+\begin{enumerate}
+\item For $0\le t\le N-1$ the amplitude at the front is \phantomsection\label{nt:dt}$\abs{a_t(t)}=\prod_{j<t}\rho_j=:d_t$, and $\E\,d_t^2=(N-t)/N$. Consequently $t(N-t)/N\le\E\,C(t)\le t$.
+\item $C(t+1)\le C(t)+1$ for every $t\in\Z$, so $c(\tau)-\tau$ is nonincreasing.
+\item $c(0)=0$, and for $0\le\tau\le1$ one has $\tau-\tau^2\le c(\tau)\le\tau$ and $\mu_\tau(\{\tau\})\ge1-\tau$. The right derivative of $c$ at $0$ equals one.
+\item $\E\,C(-1)=(N-1)/2$.
+\end{enumerate}
+\end{proposition}
+
+Part (4) shows that the average curve over all integer times is not continuous at $t=0$ in the limit: it vanishes at $t=0$ and equals $1/2-1/(2N)$, in units of $N$, one step into the past.
+
+\subsection{The curve at finite size}\label{sec:numerics}
+
+In the Krylov basis $U$ is a product of $N$ unitary $2\times2$ blocks built from the recursion coefficients of \cref{sec:resolvent}, so one step costs of order $N$ operations and the average over $U$ can be sampled directly from the law of the coefficients. \Cref{fig:curve} shows $\E\,C(t)/N$ obtained in this way. The curve rises above the long time value, to about $0.44$ near $\tau=0.8$ at $N=400$ (standard error $0.001$ at each time of the grid), and comes back to it. This overshoot is a numerical observation; we do not prove it. \Cref{fig:position} shows the distribution function of the position and the front of \cref{prop:front}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig/curve.pdf}
+\caption{The average of $C(t)/N$ against $\tau=t/N$ for $N=50$, $100$ and $400$, with $4000$, $2000$ and $300$ samples of the coefficients; standard errors are below $0.001$. The dashed horizontal line is $0.3762$ \cite{MGG}. The dotted lines are the bounds $\tau$ and $\tau-\tau^2$ of \cref{prop:front}.}
+\label{fig:curve}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig/position.pdf}
+\caption{The distribution function of the position at $t=\tau N$ for $N=200$ ($1500$ samples). The jump at $u=\tau<1$ is the front; its height is $0.748$, $0.500$ and $0.251$ at $\tau=0.25$, $0.5$ and $0.75$, against $1-\tau$.}
+\label{fig:position}
+\end{figure}
+
+\Cref{tab:checks} records checks of the formulas by independent computations; the programs are those of the folder \texttt{anc}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.5\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}}
+\hline
+Quantity & Values\\ \hline
+$\E\,C(t)/N$, $N=8$, $t=3,8,20$: Gram--Schmidt on Haar matrices ($20000$ samples) & $0.2753(3)$, $0.3437(7)$, $0.3167(7)$\\
+The same from the product of blocks & $0.2763(3)$, $0.3437(7)$, $0.3168(7)$\\
+$H(1/2,2)$: diffusion \eqref{eq:sde} with $X$ from a finite system of size $400$, $600$ steps, $40000$ paths & $0.3381(8)$\\
+$\E\abs{G_{N/2}}^2$ of \cref{sec:resolvent} at $N=400$, $\Lambda=2$, $10^5$ samples & $0.336(1)$\\
+$N=100$, $200$ Haar matrices: $\sum_{\abs t\le600}\abs{\E\,C(t)/N-\bar c_N}^2$ and the bound $NV_{N,f}$ & $2.57$ and $5.55$\\
+The same run: $\bar c_N$ and $\E\,C(-1)$ & $0.3706$; $49.51$ against $49.5$\\
+\hline
+\end{tabular}
+\caption{Numerical checks. Figures in parentheses are standard errors in the last digit.}
+\label{tab:checks}
+\end{table}
+
+\begin{remark}[What a device would measure]
+Given a sample of $U$ as an interferometer on $N$ modes, or a circuit on $\log_2N$ qubits, one can compute the Krylov basis from the matrix and a unitary \phantomsection\label{nt:Vdev}$\mathsf V$ with $\mathsf V|k\rangle=e_k$. Preparing $\psi$, applying $U$ $t$ times and then $\mathsf V^\dagger$, a measurement in the computational basis returns $k$ with probability $\abs{a_k(t)}^2$. Averaged over $U$ the histogram of $k/N$ estimates $\mu_{t/N}$. The mean rises with slope at most one in every single realisation and its average settles near $0.376$, while a completely depolarised output would give $0.5$. The depth grows with $t$ and with the cost of $\mathsf V$, and we make no analysis of noise.
+\end{remark}
+
+\section{The bound for finite size}\label{sec:finite}
+
+\begin{proof}[Proof of \cref{thm:finite}]
+Write \phantomsection\label{nt:ckj}$c_{kj}=\ip{e_k}{v_j}\ip{v_j}{\psi}$, so that $a_k(t)=\sum_jc_{kj}e^{it\theta_j}$ and
+\phantomsection\label{nt:Q}\[
+C_f(t)=\sum_{j,l}Q_{jl}\,e^{it(\theta_j-\theta_l)},\qquad Q_{jl}=\sum_kf_k\,c_{kj}\overline{c_{kl}} .
+\]
+The diagonal terms have expectation $P_{N,f}$. For fixed $j$, the vectors $(c_{kl}/\sqrt{w_l})_k$, $l=1,\dots,N$, form an orthonormal basis of $\C^N$, and $Q_{jl}/\sqrt{w_l}$ are the coefficients of $(f_kc_{kj})_k$ in it, up to complex conjugation. Hence $\sum_l\abs{Q_{jl}}^2/w_l=\sum_kf_k^2\abs{c_{kj}}^2=w_j\sum_kf_k^2q_j(k)$. Since $Q_{jj}=w_j\E_{q_j}f$, this gives
+\begin{equation}\label{eq:variance}
+\sum_{l\ne j}\frac{\abs{Q_{jl}}^2}{w_l}=w_j\Var_{q_j}f .
+\end{equation}
+For a bounded function $h$ on the circle put \phantomsection\label{nt:nu}$\nu(h)=\E\sum_{j\ne l}Q_{jl}\,h(\theta_j-\theta_l)$. By the Cauchy--Schwarz inequality and \eqref{eq:variance},
+\[
+\abs{\nu(h)}^2\le V_{N,f}\;\E\sum_{j\ne l}w_l\,\abs{h(\theta_j-\theta_l)}^2 .
+\]
+For Haar $U$ the weights are uniformly distributed on the simplex and independent of the eigenvalues, so $\E w_l=1/N$, and the differences of eigenvalues have the density
+\[
+\E\sum_{j\ne l}\delta(x-\theta_j+\theta_l)=\frac{1}{2\pi}\Bigl(N^2-\Bigl|\sum_{n<N}e^{inx}\Bigr|^2\Bigr)\le\frac{N^2}{2\pi}.
+\]
+Therefore $\abs{\nu(h)}^2\le(N/2\pi)\,V_{N,f}\int_0^{2\pi}\abs h^2dx$. So $\nu$ has a density $g\in L^2$ with $\norm g_2^2\le NV_{N,f}/(2\pi)$. The numbers $\E\,C_f(t)-P_{N,f}=\nu(e^{it\,\cdot})$ are the Fourier coefficients of $g$ times $2\pi$, and Parseval's identity gives the inequality. Nothing was used about the basis $(e_k)$ beyond orthonormality. For $f(u)=u$ the values $f_k$ lie in $[0,1]$, so $\Var_{q_j}f\le1/4$, and $\sum_jw_j=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+For every set \phantomsection\label{nt:B}$B$ of indices, $P_{N,1_B}\le\sqrt{2\abs B/(N+1)}$, where $f_k=1_B(k)$.
+\end{lemma}
+
+\begin{proof}
+The numbers $q_j(B)=\sum_{k\in B}q_j(k)$ lie in $[0,1]$ and $\sum_jq_j(B)=\abs B$. Hence $\sum_jw_jq_j(B)\le(\sum_jw_j^2)^{1/2}(\sum_jq_j(B)^2)^{1/2}\le(\sum_jw_j^2)^{1/2}\abs B^{1/2}$. Take expectations, with $\E\sum_jw_j^2=2/(N+1)$.
+\end{proof}
+
+The next identity describes one time step. Let \phantomsection\label{nt:Pm}$\mathsf P_m$ be the orthogonal projection on $\mathcal K_m=\operatorname{span}(e_0,\dots,e_{m-1})$, let \phantomsection\label{nt:Sm}$S_m(t)=\norm{(1-\mathsf P_m)U^t\psi}^2$ be the weight at positions $\ge m$, and let \phantomsection\label{nt:bm}$b_m$ be a unit vector of $\mathcal K_{m+1}$ orthogonal to $U\mathcal K_m$, with its phase fixed by $\ip\psi{b_m}>0$.
+
+\begin{lemma}\label{lem:step}
+For $0\le m\le N-1$ and $t\in\Z$, $S_{m+1}(t+1)=S_m(t)-\abs{\ip{b_m}{U^{t+1}\psi}}^2$. Consequently, for every $f$,
+\begin{equation}\label{eq:step}
+C_f(t+1)-C_f(t)=\sum_{m=0}^{N-2}(f_{m+1}-f_m)\Bigl(\abs{a_m(t)}^2-\abs{\ip{b_m}{U^{t+1}\psi}}^2\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $x=U^t\psi$ and $y=(1-\mathsf P_m)x$. Since $U\mathcal K_m\subset\mathcal K_{m+1}$, we have $(1-\mathsf P_{m+1})Ux=(1-\mathsf P_{m+1})Uy$. The vector $Uy$ is orthogonal to $U\mathcal K_m$, whose orthogonal complement in $\mathcal K_{m+1}$ is spanned by $b_m$. Hence $\norm{(1-\mathsf P_{m+1})Uy}^2=\norm y^2-\abs{\ip{b_m}{Uy}}^2$, and $\ip{b_m}{Uy}=\ip{b_m}{Ux}$ because $b_m$ is orthogonal to $U\mathsf P_mx$. This is the first identity. Summation by parts gives $C_f(t)=f_0+\sum_{m=0}^{N-2}(f_{m+1}-f_m)S_{m+1}(t)$, and $S_{m+1}(t)=S_m(t)-\abs{a_m(t)}^2$.
+\end{proof}
+
+\section{The resolvent in the Krylov basis}\label{sec:resolvent}
+
+Let \phantomsection\label{nt:r}$0<r<1$ and \phantomsection\label{nt:G}$G_k=\ip{e_k}{(1-rU)^{-1}\psi}=\sum_{t\ge0}r^ta_k(t)$. Multiplication of $U$ by $e^{i\phi}$ preserves Haar measure, multiplies $e_k$ by $e^{ik\phi}$ and therefore multiplies $a_k(t)$ by $e^{i(t-k)\phi}$. Hence
+\begin{equation}\label{eq:sum}
+\E\abs{G_k}^2=\sum_{t\ge0}r^{2t}\,\E\abs{a_k(t)}^2,\qquad\sum_k\E\abs{G_k}^2=\frac1{1-r^2}.
+\end{equation}
+Let \phantomsection\label{nt:spec}$\mu=\sum_jw_j\delta_{e^{i\theta_j}}$ be the spectral measure of the pair $(U,\psi)$, let \phantomsection\label{nt:alpha}$\alpha_j$, $0\le j<N$, be its Verblunsky coefficients, \phantomsection\label{nt:rho}$\rho_j=(1-\abs{\alpha_j}^2)^{1/2}$, and let \phantomsection\label{nt:varphi}$\varphi_k$ be its orthonormal polynomials,
+\[
+\rho_k\varphi_{k+1}(z)=z\varphi_k(z)-\overline{\alpha_k}\,\varphi_k^*(z),\qquad\rho_k\varphi^*_{k+1}(z)=\varphi_k^*(z)-\alpha_kz\varphi_k(z).
+\]
+We may take $e_k=\varphi_k(U)\psi$ and $b_k=\varphi_k^*(U)\psi$. By Killip and Nenciu \cite[Proposition 3.3]{KN} the $\alpha_j$ are independent and their laws are invariant under rotations, $\abs{\alpha_j}^2$ has the law $\mathrm{Beta}(1,N-1-j)$ for $j\le N-2$, and $\abs{\alpha_{N-1}}=1$. Let \phantomsection\label{nt:chi}$\chi_0,\dots,\chi_{N-1}$ be the Schur functions, $\chi_{N-1}=\alpha_{N-1}$ and $\chi_j(z)=(\alpha_j+z\chi_{j+1})/(1+\overline{\alpha_j}z\chi_{j+1})$. By Geronimus' theorem \cite[Theorem 3.1.4]{Simon},
+\begin{equation}\label{eq:geronimus}
+\int\frac{\omega+z}{\omega-z}\,\mu(d\omega)=\frac{1+z\chi_0(z)}{1-z\chi_0(z)}.
+\end{equation}
+
+\begin{lemma}\label{lem:resolvent}
+Put \phantomsection\label{nt:g}$g_j=r\chi_j(r)$, so that $g_j=r(\alpha_j+g_{j+1})/(1+\overline{\alpha_j}g_{j+1})$ and $g_{N-1}=r\alpha_{N-1}$. Then
+\[
+\abs{G_k}=\frac{r^k}{\abs{1-g_0}}\prod_{j<k}\frac{\rho_j}{\abs{1+\overline{\alpha_j}g_{j+1}}}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $\abs z<1$ let \phantomsection\label{nt:Ie}$\cR[h]=\int h(\omega)(1-z\overline\omega)^{-1}\mu(d\omega)$, and put $I_n=\cR[\varphi_n]$, $d_n=\int\varphi_n^*d\mu$, \phantomsection\label{nt:IJ}$J_n=\cR[\varphi_n^*]-d_n$. Then $G_k=\overline{I_k(r)}$. Orthogonality of $\varphi_{n+1}$ to constants gives $\int\omega\varphi_n\,d\mu=\overline{\alpha_n}d_n$, and then $d_{n+1}=\rho_nd_n$, so $d_n=\prod_{j<n}\rho_j$. Also $\cR[\omega\varphi_n]=\int\omega\varphi_n\,d\mu+zI_n$. Applying $\cR$ to the two recursions gives
+\[
+\rho_nI_{n+1}=zI_n-\overline{\alpha_n}J_n,\qquad\rho_nJ_{n+1}=J_n-\alpha_nzI_n .
+\]
+By \eqref{eq:geronimus}, $I_0=1/(1-z\chi_0)$, and $J_0=I_0-1=z\chi_0I_0$. If $J_n=z\chi_nI_n$, the two relations and the recursion for $\chi_n$ give $I_{n+1}=zI_n\rho_n/(1+\overline{\alpha_n}z\chi_{n+1})$ and $J_{n+1}=z\chi_{n+1}I_{n+1}$. Induction and the choice $z=r$ finish the proof.
+\end{proof}
+
+Put \phantomsection\label{nt:xj}$x_j=\abs{g_j}^2$ and $g_j=r\hat g_j$, \phantomsection\label{nt:ghat}$\hat g_j=(\alpha_j+g_{j+1})/(1+\overline{\alpha_j}g_{j+1})$.
+
+\begin{lemma}\label{lem:average}
+\begin{enumerate}
+\item $\E\bigl[\abs{1-g_0}^{-2}\bigm|x_0\bigr]=1/(1-x_0)$, hence $\E[1/(1-x_0)]=\E\abs{G_0}^2$.
+\item $\E\abs{G_k}^2=r^{2k}\,\E\bigl[\Phi_{N,k}(x_k)/(1-x_k)\bigr]$, where
+\phantomsection\label{nt:PhiN}\[
+\Phi_{N,k}(x)=\E\prod_{i=1}^{k}\Bigl[1-(r^{-2}-1)\frac{X_i}{1-X_i}\Bigr],\qquad X_i=\abs{Z_i}^2,
+\]
+and \phantomsection\label{nt:Zi}$(Z_i)$ is the chain $Z_0=\sqrt x$, $Z_{i+1}=r(\alpha+Z_i)/(1+\overline{\alpha}Z_i)$ with $\alpha=\alpha_{k-1-i}$. Every factor lies in $(0,1]$, and $x_k$ has the law of the variable $x_0$ of a Haar unitary of size $N-k$ with the same $r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The substitution $\alpha_j\to e^{i\phi}\alpha_j$ for all $j$ preserves the law, multiplies every $g_j$ and $\hat g_j$ by $e^{i\phi}$ and fixes all moduli. The average of $\abs{1-e^{i\phi}g_0}^{-2}$ over $\phi$ is $1/(1-x_0)$, which gives (1), by \cref{lem:resolvent} with $k=0$. For (2), the identity $1-\abs{\hat g_j}^2=\rho_j^2(1-x_{j+1})/\abs{1+\overline{\alpha_j}g_{j+1}}^2$ turns \cref{lem:resolvent} into
+\[
+\abs{G_k}^2=r^{2k}\,\frac{1-x_0}{\abs{1-g_0}^2}\;\frac1{1-x_k}\prod_{j<k}\frac{1-\abs{\hat g_j}^2}{1-r^2\abs{\hat g_j}^2}.
+\]
+All factors other than the first fraction are unchanged by the common rotation, and the first fraction has average one. Next, $\alpha_{k-1}$ is rotation invariant and independent of $g_k$, so the conditional law of $\abs{\hat g_{k-1}}$ given $\alpha_k,\dots,\alpha_{N-1}$ is that of $\abs{(\alpha_{k-1}+\sqrt{x_k})/(1+\overline{\alpha_{k-1}}\sqrt{x_k})}$. Continuing downwards gives the chain. Finally $(1-\abs{\hat g}^2)/(1-r^2\abs{\hat g}^2)=1-(r^{-2}-1)X/(1-X)$ with $X=r^2\abs{\hat g}^2$. The last statement follows from the laws of $\alpha_k,\dots,\alpha_{N-1}$.
+\end{proof}
+
+\section{The two limits}\label{sec:limits}
+
+For a Haar unitary of size \phantomsection\label{nt:M}$M$ let \phantomsection\label{nt:FM}$F_M=(1+g_0)/(1-g_0)$. By \eqref{eq:geronimus}, $F_M=\sum_jw_jK(\theta_j)$ with \phantomsection\label{nt:K}$K(\theta)=(1+re^{-i\theta})/(1-re^{-i\theta})$.
+
+\begin{lemma}\label{lem:initial}
+Let $M\to\infty$ with \phantomsection\label{nt:lambda}$M(1-r^2)\to\lambda>0$. The limit \eqref{eq:Flambda} exists, $F_M$ converges in law to $F_\lambda$, and $\abs{F_M}^2$ is uniformly integrable. Consequently $x_0$ converges in law to $X_\lambda$, the variables $1/(1-x_0)$ are uniformly integrable, and $X_\lambda<1$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Take $\theta_j\in(-\pi,\pi]$ and split the sum for $F_M$ at \phantomsection\label{nt:R}$\abs\theta=2\pi R/M$ into a part \phantomsection\label{nt:Fio}$F^{\mathrm{in}}$ and a tail $F^{\mathrm{out}}$; let \phantomsection\label{nt:A}$A$ be the arc $\abs\theta>2\pi R/M$. From $\abs{1-re^{-i\theta}}^2\ge4r\theta^2/\pi^2$ one gets $\int_A\abs K^2\,d\theta/2\pi\le M/(2rR)$. The imaginary part of $K$ is odd, so \phantomsection\label{nt:parc}$p=\int_AK\,d\theta/2\pi$ is the integral over $A$ of the Poisson kernel $(1-r^2)/\abs{1-re^{-i\theta}}^2$, and $0\le p\le(1-r^2)M/(8rR)$. Given the eigenvalues, the weights are uniform on the simplex. Hence the conditional mean of $F^{\mathrm{out}}$ is $\bar F=M^{-1}\sum_{\theta_j\in A}K(\theta_j)$ and its conditional variance is at most $(M(M+1))^{-1}\sum_{\theta_j\in A}\abs{K(\theta_j)}^2$, whose expectation is at most $1/(2rR)$. Moreover $\E\bar F=p$, and for the eigenvalues of a Haar unitary $\Var\sum_jh(\theta_j)\le M\int\abs h^2d\theta/2\pi$, so $\Var\bar F\le1/(2rR)$. Altogether
+\begin{equation}\label{eq:tail}
+\E\abs{F^{\mathrm{out}}}^2\le\frac1{rR}+p^2,\qquad\text{hence}\qquad\lim_{R\to\infty}\limsup_M\E\abs{F^{\mathrm{out}}}^2=0.
+\end{equation}
+In the central part the points $M\theta_j/2\pi$ with the marks $Mw_j$ converge to the sine process marked by independent exponential variables, and $w_jK(\theta_j)$ becomes $4\xi_j/(\lambda+4\pi iy_j)$. So $F^{\mathrm{in}}$ converges in law to the truncated sum in \eqref{eq:Flambda}. By \eqref{eq:tail} and Fatou's lemma, applied to the difference of two truncations, the truncated sums form a Cauchy family in $L^2$, so $F_\lambda$ exists; then \eqref{eq:tail} and \cite[Theorem 3.2]{Billingsley} give $F_M\to F_\lambda$ in law.
+
+For the integrability, $\abs{w_jK(\theta_j)}\le2w_j/(1-r)\le C_\lambda Mw_j$, the number $n$ of points in the window has moments bounded uniformly in $M$, and $\E[(M\sum_{j\le n}w_j)^4\mid\theta]\le n(n+1)(n+2)(n+3)$. So $\E\abs{F^{\mathrm{in}}}^4$ is bounded for each $R$, and with \eqref{eq:tail} this gives uniform integrability of $\abs{F_M}^2$. Finally $\re F_M>0$, $g_0=(F_M-1)/(F_M+1)$, $\abs{1-g_0}^{-1}=\abs{1+F_M}/2$, and \cref{lem:average}(1) exhibits $1/(1-x_0)$ as a conditional expectation of the uniformly integrable family $\abs{1+F_M}^2/4$. In particular $\E[1/(1-X_\lambda)]$ is finite, so $X_\lambda<1$ almost surely.
+\end{proof}
+
+\begin{lemma}\label{lem:diffusion}
+Let $\Lambda>0$, $r^2=e^{-\Lambda/N}$, $k/N\to u<1$ and $x_N\to x\in[0,1)$. Then $\Phi_{N,k}(x_N)\to\Phi_\Lambda(u,x)$.
+\end{lemma}
+
+\begin{proof}
+The $i$th step of the chain uses $\alpha$ with \phantomsection\label{nt:kappa}$\kappa=\abs\alpha^2$ of law $\mathrm{Beta}(1,N-k+i)$, so $\E\kappa=1/(N-k+i+1)$ and $\E\kappa^2=O(N^{-2})$. With $z=Z_i$ and \phantomsection\label{nt:Delta}$\Delta=Z_{i+1}-z$,
+\[
+\Delta=r\,\frac{\alpha-\overline\alpha z^2}{1+\overline\alpha z}-(1-r)z,
+\]
+which has modulus at most $2+o(1)$, and averaging over the phase of $\alpha$ gives $\E\,\Delta=-z(1-r+r\,\E\kappa)$. With $s=i/N$ and $q_s=1-u+s$, uniformly in $\abs z\le1$,
+\[
+N\E\,\Delta=-z\Bigl(\frac1{q_s}+\frac\Lambda2\Bigr)+o(1),\quad N\E\abs\Delta^2=\frac{1+\abs z^4}{q_s}+o(1),\quad N\E\,\Delta^2=-\frac{2z^2}{q_s}+o(1),
+\]
+and $N\E\abs\Delta^4=o(1)$; expand for $\abs\alpha\le1/2$, the event $\abs\alpha>1/2$ having exponentially small probability. These are the drift and covariances of \eqref{eq:sde}. Its coefficients are smooth on the closed disc for $s\in[0,u]$; extend them smoothly outside the disc and add $s$ to the state. By the diffusion approximation theorem for Markov chains \cite[Corollary 7.4.2]{EK} the interpolated chain converges in law to the solution $Z$. The solution does not reach the circle: \phantomsection\label{nt:vsf}$\mathsf v=1/(1-\abs Z^2)$ satisfies
+\[
+d\mathsf v=\Bigl[\frac{2\mathsf v-1}{q_s}-\Lambda\mathsf v(\mathsf v-1)\Bigr]ds+\sqrt{\frac{2\mathsf v(\mathsf v-1)}{q_s}}\,dB_s
+\]
+with a real Brownian motion \phantomsection\label{nt:Bs}$B_s$, so the drift is at most $2\mathsf v/(1-u)$ and $\mathsf v$ does not explode. On paths with $\sup\abs Z\le1-\varepsilon$ the product in $\Phi_{N,k}$ converges, continuously in the path, to $\exp(-\Lambda\int_0^u\abs{Z}^2/(1-\abs Z^2)\,ds)$. All products lie in $[0,1]$ and the probability of $\sup\abs Z>1-\varepsilon$ is small for small $\varepsilon$.
+\end{proof}
+
+\begin{proposition}\label{prop:laplace}
+Let $\Lambda>0$ and $r^2=e^{-\Lambda/N}$. For $u<1$ and $k=\lfloor uN\rfloor$,
+\begin{equation}\label{eq:GtoH}
+\E\abs{G_k}^2\to H(u,\Lambda).
+\end{equation}
+For $k\le(1-\delta)N$ and $M=N-k$,
+\begin{equation}\label{eq:uniform}
+\E\abs{G_k}^2\le1+\frac{2}{M+1}\,\frac{r^2}{1-r^2},
+\end{equation}
+which is bounded uniformly in $N$. For every continuous $f$ on $[0,1]$,
+\begin{equation}\label{eq:lap-f}
+\frac1N\sum_{t\ge0}e^{-\Lambda t/N}\,\E\,C_f(t)\to\int_0^1f(u)\,H(u,\Lambda)\,du .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\Cref{lem:average}(2), \cref{lem:initial} with $M=N-k$, so that $M(1-r^2)\to\Lambda(1-u)$, and \cref{lem:diffusion} give \eqref{eq:GtoH}, since $\Phi_{N,k}\le1$ converges uniformly on compact subsets of $[0,1)$ and $1/(1-x_k)$ is uniformly integrable. By \cref{lem:average}, $\E\abs{G_k}^2\le\E[1/(1-x_k)]$, which is $\E\abs{G_0}^2$ for a Haar unitary $U_M$ of size $M$. There $\E\abs{\ip\psi{U_M^t\psi}}^2=(\min(t,M)+M)/(M(M+1))$ for $t\ge1$, and \eqref{eq:sum} gives \eqref{eq:uniform}.
+
+By \eqref{eq:sum} the left side of \eqref{eq:lap-f} equals $N^{-1}\sum_kf(k/N)\E\abs{G_k}^2$. The terms with $k\le(1-\delta)N$ tend to $\int_0^{1-\delta}fH\,du$. Let $B$ be the set of the remaining indices. \Cref{thm:finite} with $f_k=1_B(k)$, for which $V\le P_{N,1_B}$, the Cauchy--Schwarz inequality in $t$ and \cref{lem:block} give
+\[
+\limsup_N\frac1N\sum_{t\ge0}e^{-\Lambda t/N}\,\E\,C_{1_B}(t)\le\frac{\sqrt{2\delta}}{\Lambda}+\Bigl(\frac{\sqrt{2\delta}}{2\Lambda}\Bigr)^{1/2},
+\]
+which is small with $\delta$. Since $\abs{C_{f1_B}}\le\sup\abs f\;C_{1_B}$, this proves \eqref{eq:lap-f}. With $f=1$ it shows that $\int_0^1H\,du=1/\Lambda$.
+\end{proof}
+
+\section{Convergence at every time and continuity}\label{sec:continuity}
+
+Let $f$ be nondecreasing, Lipschitz with constant \phantomsection\label{nt:ell}$\ell$ and constant on \phantomsection\label{nt:delta}$[1-\delta,1]$, and let \phantomsection\label{nt:betam}$\beta_m(t)=\E\abs{\ip{b_m}{U^t\psi}}^2$. By \eqref{eq:step}, for integers $t<t'$,
+\begin{equation}\label{eq:increment}
+\bigl|\E\,C_f(t')-\E\,C_f(t)\bigr|\le\frac{\ell\,(t'-t)}N+\frac\ell N\sum_{m\le(1-\delta)N}\;\sum_{t<s\le t'}\beta_m(s).
+\end{equation}
+Fix $\Lambda>0$, $r^2=e^{-\Lambda/N}$, $u<1-\delta$ and $m=\lfloor uN\rfloor$, and consider the finite measures \phantomsection\label{nt:eta}$\eta_{u,N}=\sum_{s\ge1}r^{2s}\beta_m(s)\,\delta_{s/N}$, whose limit will be called $\eta_u$.
+
+\begin{lemma}\label{lem:noatoms}
+As $N\to\infty$, $\eta_{u,N}$ converges weakly to a finite measure $\eta_u$ without atoms.
+\end{lemma}
+
+\begin{proof}
+Put \phantomsection\label{nt:J}$J_m(z)=\sum_{s\ge1}z^s\ip{U^s\psi}{b_m}$. It is the function $J_m$ of the proof of \cref{lem:resolvent}, so $J_m(r)=g_mI_m(r)$. Multiplication of $U$ by a phase removes the terms with $s\ne s'$ from the double sum, hence for real \phantomsection\label{nt:omega}$\omega$
+\begin{equation}\label{eq:fourier}
+\int e^{-i\omega\tau}\,\eta_{u,N}(d\tau)=\E\Bigl[J_m(r)\,\overline{J_m(re^{i\omega/N})}\Bigr].
+\end{equation}
+By \eqref{eq:uniform} the numbers $\E\abs{J_m(r)}^2\le\E\abs{G_m}^2$ are bounded, so the masses are bounded, and the same bound with $\Lambda/2$ in place of $\Lambda$ gives tightness. It suffices to show that the right side of \eqref{eq:fourier} converges to a function \phantomsection\label{nt:Gamma}$\Gamma_u(\omega)$ which tends to zero as $\abs\omega\to\infty$; a finite measure with such a Fourier transform has no atoms by Wiener's theorem.
+
+\emph{One frequency.} Set $Z_i=g_{m-i}$, so that $Z_0=g_m$, and \phantomsection\label{nt:Li}$L_i=\sum_{k<i}\log\bigl[\rho_{m-1-k}/(1+\overline{\alpha_{m-1-k}}Z_k)\bigr]$. By the proof of \cref{lem:resolvent}, $J_m=Z_0r^me^{L_m}/(1-Z_m)$. The computation in the proof of \cref{lem:diffusion} shows that $(Z,L)$ converges to the solution of \eqref{eq:sde} together with
+\phantomsection\label{nt:Ls}\[
+dL_s=-\frac{Z_s\,d\overline{W_s}}{\sqrt{q_s}}-\frac{ds}{2q_s},
+\]
+started from $L_0=0$ and \phantomsection\label{nt:XiI}$Z_0=\Xi:=(F-1)/(F+1)$, where $F=F_{\Lambda(1-u)}$ is independent of $W$; the initial value converges by \cref{lem:initial} and does not depend on the coefficients used in the steps. So $J_m$ converges in law to \phantomsection\label{nt:Jlim}$J=Z_0e^{-\Lambda u/2}e^{L_u}/(1-Z_u)$. It\^o's formula gives
+\[
+2\re L_u=\log\frac{1-\abs{Z_u}^2}{1-\abs{Z_0}^2}-\Lambda\int_0^u\frac{\abs{Z_s}^2}{1-\abs{Z_s}^2}\,ds .
+\]
+The substitution $(Z_0,W)\to(e^{i\phi}Z_0,e^{i\phi}W)$ preserves the law, rotates $Z$ and leaves $L$ unchanged. Averaging over $\phi$ shows that $\E J=0$, and that the limit in law of $\abs{G_m}^2$, namely $e^{-\Lambda u}\abs{e^{L_u}}^2/\abs{1-Z_u}^2$, has mean $H(u,\Lambda)$, while $\E\abs J^2\le H(u,\Lambda)$. By \eqref{eq:GtoH} the means of the nonnegative variables $\abs{G_m}^2$ converge to the mean of their limit, so they are uniformly integrable, and so are the variables $\abs{J_m}^2\le\abs{G_m}^2$.
+
+\emph{Two frequencies.} $J_m(re^{ix})$ is the variable $J_m(r)$ of the unitary $e^{-ix}U$, whose coefficients are $e^{i(j+1)x}\alpha_j$; it therefore has the same law of modulus as $J_m(r)$. With $x=\omega/N$ the two chains converge jointly, with the noises $W$ and \phantomsection\label{nt:Wo}$W^\omega_s=\int_0^se^{i\omega(u-v)}dW_v$. The second initial value is $e^{imx}$ times the variable $g_0$ of the coefficients $\alpha_m,\alpha_{m+1},\dots$ taken at $re^{ix}$. So it converges, jointly with the first, to $e^{i\omega u}\Xi_\omega$, where \phantomsection\label{nt:Xio}$\Xi_\omega$ is built as $\Xi$ from the same sine process and marks shifted by $\omega(1-u)/2\pi$; here \cref{lem:initial} is applied to both windows. The initial values are independent of the noises. Uniform integrability gives $\Gamma_u(\omega)=\E\bigl[J\,\overline{J^\omega}\bigr]$, where \phantomsection\label{nt:Jom}$J^\omega$ is built from $(e^{i\omega u}\Xi_\omega,W^\omega)$ as $J$ is built from $(Z_0,W)$.
+
+\emph{Large frequencies.} Write \phantomsection\label{nt:Psi}$J=\Psi(Z_0,W)$. By stationarity of the sine process and rotation invariance of the law of $\Xi$, the pair $(e^{i\omega u}\Xi_\omega,W^\omega)$ has the law of $(Z_0,W)$. Hence $\Psi$ may be replaced by a bounded continuous function $h$, with an error in $\Gamma_u(\omega)$ that is small uniformly in $\omega$. Take $\omega_n\to\infty$ with $e^{i\omega_nu}\to e^{i\vartheta}$. The covariances between $W$ and $W^{\omega_n}$ are oscillating integrals that tend to zero, so the Gaussian pair $(W,W^{\omega_n})$ converges to two independent Brownian motions. A translation invariant determinantal process is mixing \cite[Theorem 7]{Soshnikov}, and independent marks keep this property, so $(\Xi,\Xi_{\omega_n})$ converges to two independent copies $(\Xi,\Xi')$. The second initial value thus converges to $e^{i\vartheta}\Xi'$, which has again the law of $\Xi$ and is independent of $\Xi$. Therefore
+\[
+\E\bigl[h(Z_0,W)\,\overline{h(e^{i\omega_nu}\Xi_{\omega_n},W^{\omega_n})}\bigr]\to\bigl|\E\,h(Z_0,W)\bigr|^2 ,
+\]
+which is close to $\abs{\E J}^2=0$. So $\Gamma_u(\omega)\to0$ as $\omega\to\infty$, and $\Gamma_u(-\omega)=\overline{\Gamma_u(\omega)}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:curve}]
+Let $f$ be as in \eqref{eq:increment}, let $T>0$ and $0\le\tau<\tau'\le T$. In \eqref{eq:increment} with $t=\lfloor\tau N\rfloor$ and $t'=\lfloor\tau'N\rfloor$ the inner sum is at most $e^{\Lambda\tau'}\eta_{u,N}((t/N,t'/N])$ for $m=\lfloor uN\rfloor$. The masses of $\eta_{u,N}$ are bounded uniformly, so \cref{lem:noatoms} and Fatou's lemma in $u$ give
+\[
+\limsup_N\bigl|\E\,C_f(\lfloor\tau'N\rfloor)-\E\,C_f(\lfloor\tau N\rfloor)\bigr|\le\ell\,(\tau'-\tau)+\ell e^{\Lambda T}\int_0^{1-\delta}\eta_u([\tau,\tau'])\,du .
+\]
+Since $\eta_u$ has no atoms, $\sup_{\tau\le T}\eta_u([\tau,\tau+h])\to0$ as $h\to0$, so the right side is small when $\tau'-\tau$ is small. Put \phantomsection\label{nt:gN}$g_N(\tau)=\E\,C_f(\lfloor\tau N\rfloor)$. These functions are bounded, so every subsequence has a further subsequence that converges at all rational $\tau$, and the bound just proved shows that the limit extends to a continuous function $g$ with convergence at every $\tau$. Since $f$ is nondecreasing with increments at most $\ell/N$, \cref{lem:step} shows that $\E\,C_f(t)-\ell t/N$ is nonincreasing in $t$, so the convergence is locally uniform. By \eqref{eq:lap-f} and dominated convergence, $\int_0^\infty e^{-\Lambda\tau}g(\tau)\,d\tau=\int_0^1fH(u,\Lambda)\,du$ for every $\Lambda>0$. A continuous bounded function is determined by its Laplace transform, so the whole sequence converges to $g$. The differences of functions $f$ of the kind considered are dense in $C[0,1]$, which gives the convergence of $\mu_{N,\tau}$, its uniformity, the continuity of $\mu_\tau$ and \eqref{eq:laplace}.
+\end{proof}
+
+\section{The plateau and the front}\label{sec:plateau}
+
+\begin{proof}[Proof of \cref{thm:plateau}]
+Let $f(u)=u^n$ and take a subsequence along which $P_{N,f}$ converges to some $P$. \Cref{thm:finite} and Fatou's lemma give
+\[
+\int_0^\infty\abs{g_f(\tau)-P}^2\,d\tau\le\liminf\frac1N\sum_{t\ge0}\bigl|\E\,C_f(t)-P_{N,f}\bigr|^2\le\liminf V_{N,f}
+\]
+along the subsequence, a finite number. By \cref{lem:step}, $C_f(t+1)-C_f(t)\le\max_m(f_{m+1}-f_m)\le n/N$, so $g_f(\tau)-n\tau$ is nonincreasing. Such a function with $g_f-P$ square integrable tends to $P$: if $g_f(\tau)-P=a>0$ then $g_f(\tau-s)-P\ge a-ns$ for $0\le s\le\min(\tau,a/n)$, and if $g_f(\tau)-P=-a<0$ the same holds to the right of $\tau$. In both cases the integral of $\abs{g_f-P}^2$ near $\tau$ is at least $a^3/(3n)$, once $\tau\ge a/n$, which cannot happen for arbitrarily large $\tau$. Hence $g_f(\tau)\to P$. Since $g_f$ does not depend on the subsequence, $P$ is unique and $P_{N,f}$ converges. Choosing a subsequence along which $V_{N,f}$ tends to its lower limit gives the last inequality. The general continuous $f$ follows by approximation with polynomials.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:front}]
+(1) Consider the vector $e_t=\varphi_t(U)\psi$. The leading coefficient of $\varphi_t$ is $1/d_t$, so $e_t-U^t\psi/d_t$ lies in the span of the earlier vectors $U^s\psi$, $0\le s<t$, to which $e_t$ is orthogonal. Taking the inner product with $e_t$ therefore gives $\ip{e_t}{U^t\psi}=d_t$. The variables $\rho_j^2$ are independent with $\E\rho_j^2=(N-j-1)/(N-j)$, so $\E d_t^2=(N-t)/N$. At time $t$ the state lies in $\mathcal K_{t+1}$, hence $C(t)\le t$, and $C(t)\ge t\,d_t^2$.
+
+(2) Apply \cref{lem:step} with $f_k=k$; here $\sum_m\abs{a_m(t)}^2\le1$. Then let $N\to\infty$.
+
+(3) Part (1) gives the bounds in the limit. The mass of $\mu_{N,t/N}$ at $t/N$ is at least $(N-t)/N$, so by the convergence of \cref{thm:curve} and the portmanteau theorem $\mu_\tau(\{\tau\})\ge1-\tau$. The statements $c(0)=0$ and $c'(0+)=1$ follow from the bounds.
+
+(4) Here $\abs{a_m(-1)}=\abs{\ip{Ue_m}{\psi}}=\bigl|\int\omega\,\varphi_m(\omega)\,\mu(d\omega)\bigr|=\abs{\alpha_m}\,d_m$, by the identity $\int\omega\varphi_m\,d\mu=\overline{\alpha_m}d_m$ used in \cref{lem:resolvent}. Since $\E\abs{\alpha_m}^2=1/(N-m)$ for every $m\le N-1$, we get $\E\abs{a_m(-1)}^2=1/N$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{A modulus of continuity.} Is $c$ Lipschitz? The proof of continuity uses Wiener's criterion, which gives no rate. Simulations of the matrices with $N=4$, $10$ and $24$ show $\E\abs{\ip{b_m}{U^s\psi}}^2\le2/(N+1)$ for $s>m$, up to sampling error. If this holds for all $m$ and $N$, then $c$ is Lipschitz with constant at most two, by \eqref{eq:step}.
+\item \emph{A single unitary.} Does $C(\lfloor\tau N\rfloor)/N$ concentrate around $c(\tau)$ for a typical $U$? The proofs average over $U$ at the first step, where a common rotation removes the cross terms between different times.
+\item \emph{Negative times.} Does $\E\,C(\lfloor-\tau N\rfloor)/N$ converge for each $\tau>0$? \Cref{thm:finite} controls these values only in mean square over $\tau$, and the resolvent of \cref{lem:resolvent} involves only the positive powers of $U$.
+\item \emph{The rate in $N$.} How fast does $\E\,C(\lfloor\tau N\rfloor)/N$ approach $c(\tau)$? The limit theorem for Markov chains used in \cref{lem:diffusion} and the convergence to the sine process are applied here without rates.
+\item \emph{Small times.} The bounds give $c(\tau)=\tau+O(\tau^2)$. What is the coefficient of $\tau^2$? The bounds count only the mass at the front, and the second order term depends on where the remaining mass, of size about $\tau$, sits. This asks for the behaviour of $H(u,\Lambda)$ at large $\Lambda$, where the sine process and the diffusion enter together.
+\end{enumerate}
+
+\section*{Data and code availability}
+No external data were used. The figures and numerical values are computed from the formulas of the paper. The programs for them are in the folder \texttt{anc} that accompanies the source of this paper.
+The programs, the source files and the compiled paper are at
+\url{https://github.com/yspennstate/krylov-spread-haar-unitary}. The research methodology is documented at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+The author acknowledges the Math Brain~\cite{MathBrain,MathBrainPaper} and Brain Framework~\cite{BrainFramework}
+research infrastructure used during this study.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving problems. Claude agents (Claude Sonnet 5.6, Anthropic) found the statements and proofs, ran the numerical checks (Monte Carlo computations in floating point), produced the figures and prepared the manuscript. A separate agent acted as referee: it checked the proofs, repeated the main numerical checks with separate programs and compared cited statements with their sources; it also supplied the proof of continuity, which another agent then checked line by line. A further agent that had not written the text read the final version. The theorem numbers cited from the books \cite{Simon,Billingsley,EK} were confirmed through later papers that quote them. No proof assistant was used, and no independent check by a person is claimed. The author set the research direction and directed the work. The author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{BCMW} V. Balasubramanian, P. Caputa, J. Magan and Q. Wu, \emph{Quantum chaos and the complexity of spread of states}, Phys. Rev. D \textbf{106} (2022), 046007; arXiv:2202.06957.
+
+\bibitem{Billingsley} P. Billingsley, \emph{Convergence of probability measures}, 2nd ed., Wiley, New York, 1999.
+
+\bibitem{EJX} J. Erdmenger, S.-K. Jian and Z.-Y. Xian, \emph{Universal chaotic dynamics from Krylov space}, J. High Energy Phys. \textbf{2023} (2023), no.~8, 176; arXiv:2303.12151.
+
+\bibitem{EK} S. N. Ethier and T. G. Kurtz, \emph{Markov processes: characterization and convergence}, Wiley, New York, 1986.
+
+\bibitem{KN} R. Killip and I. Nenciu, \emph{Matrix models for circular ensembles}, Int. Math. Res. Not. (2004), no.~50, 2665--2701; arXiv:math/0410034.
+
+\bibitem{MGG} E. Medina-Guerra, I. V. Gornyi and Y. Gefen, \emph{What a chaotic Floquet system remembers: universal Krylov spread and an endpoint transition}, arXiv:2611.37895 (2026).
+
+\bibitem{NS} A. A. Nizami and A. W. Shrestha, \emph{Krylov construction and complexity for driven quantum systems}, Phys. Rev. E \textbf{108} (2023), 054222; arXiv:2305.00256.
+
+\bibitem{SBN} H. Sahu, A. Bhattacharya and P. P. Nath, \emph{Quantum complexity and localization in random and time-periodic unitary circuits}, Phys. Rev. B \textbf{113} (2026), 214312; arXiv:2409.03656.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+
+\bibitem{Simon} B. Simon, \emph{Orthogonal polynomials on the unit circle. Part 1: classical theory}, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem{Soshnikov} A. Soshnikov, \emph{Determinantal random point fields}, Russian Math. Surveys \textbf{55} (2000), 923--975; arXiv:math/0002099.
+
+\bibitem{StanfordSusskind} D. Stanford and L. Susskind, \emph{Complexity and shock wave geometries}, Phys. Rev. D \textbf{90} (2014), 126007; arXiv:1406.2678.
+
+\bibitem{SMC} P. Suchsland, R. Moessner and P. W. Claeys, \emph{Krylov complexity and Trotter transitions in unitary circuit dynamics}, Phys. Rev. B \textbf{111} (2025), 014309; arXiv:2308.03851.
+
+\bibitem{Susskind} L. Susskind, \emph{Computational complexity and black hole horizons}, arXiv:1402.5674.
+
+\end{thebibliography}
+
+\input{notation.tex}
+\end{document}

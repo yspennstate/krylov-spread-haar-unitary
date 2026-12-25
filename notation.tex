@@ -1,0 +1,94 @@
+\clearpage
+\section*{Table of notation}
+\addtocounter{section}{0}
+{\small\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\hline Symbol & Meaning & Section & Definition\\ \hline\endfirsthead
+\hline Symbol & Meaning & Section & Definition\\ \hline\endhead
+\hline\endfoot
+$N$ & size of the unitary matrix & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:N]{p.~\pageref*{nt:N}}\\
+$U$ & Haar random unitary & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:N]{p.~\pageref*{nt:N}}\\
+$\psi$ & fixed unit vector & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:psi]{p.~\pageref*{nt:psi}}\\
+$\ip{\cdot}{\cdot}$ & inner product, linear in the second argument & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:ip]{p.~\pageref*{nt:ip}}\\
+$e_k$ & Krylov basis vectors, the first one is $\psi$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:ek]{p.~\pageref*{nt:ek}}\\
+$t$ & integer time, the power of $U$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:t]{p.~\pageref*{nt:t}}\\
+$a_k(t)$ & amplitude of $U^t\psi$ on $e_k$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:ak]{p.~\pageref*{nt:ak}}\\
+$C(t)$ & spread complexity, the mean position & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:C]{p.~\pageref*{nt:C}}\\
+$f$, $f_k$ & test function and its values at the positions & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:fk]{p.~\pageref*{nt:fk}}\\
+$C_f(t)$ & mean of $f$ over the position at time $t$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:Cf]{p.~\pageref*{nt:Cf}}\\
+$\mu_{N,\tau}$ & averaged distribution of the rescaled position & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:muN]{p.~\pageref*{nt:muN}}\\
+$\tau$ & time in units of $N$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:tau]{p.~\pageref*{nt:tau}}\\
+$v_j$, $e^{i\theta_j}$ & eigenvectors and eigenvalues of $U$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:vj]{p.~\pageref*{nt:vj}}\\
+$w_j$ & spectral weights of $\psi$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:wj]{p.~\pageref*{nt:wj}}\\
+$q_j(k)$ & weight of an eigenvector on the Krylov basis & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:qj]{p.~\pageref*{nt:qj}}\\
+$P_{N,f}$, $\E_{q_j}f$ & long time average of $\mathbb E\,C_f(t)$; mean of $f$ under $q_j$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:PNf]{p.~\pageref*{nt:PNf}}\\
+$V_{N,f}$ & weighted variance of $f$ under the $q_j$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:VNf]{p.~\pageref*{nt:VNf}}\\
+$\bar c_N$ & long time average of $\mathbb E\,C(t)/N$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:cbar]{p.~\pageref*{nt:cbar}}\\
+$y_j$ & points of the sine process of density one & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:yj]{p.~\pageref*{nt:yj}}\\
+$\xi_j$ & independent exponential marks of mean one & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:xi]{p.~\pageref*{nt:xi}}\\
+$F_\lambda$ & limit of the transform of the spectral measure & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:F]{p.~\pageref*{nt:F}}\\
+$X_\lambda$ & limit of the squared modulus of the Schur variable & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:Xl]{p.~\pageref*{nt:Xl}}\\
+$\Lambda$ & Laplace variable conjugate to $\tau$ & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:Lambda]{p.~\pageref*{nt:Lambda}}\\
+$u$ & rescaled position $k/N$ & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:u]{p.~\pageref*{nt:u}}\\
+$Z_s$, $Z$ & diffusion in the unit disc & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:Zs]{p.~\pageref*{nt:Zs}}\\
+$q_s$ & remaining fraction of the chain, $1-u+s$ & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:qs]{p.~\pageref*{nt:qs}}\\
+$W$ & complex Brownian motion & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:W]{p.~\pageref*{nt:W}}\\
+$\Phi_\Lambda(u,x)$ & expected exponential functional of the diffusion & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:Phi]{p.~\pageref*{nt:Phi}}\\
+$H(u,\Lambda)$ & Laplace transform of the limit position density & \hyperref[sec:objects]{\S\ref*{sec:objects}} & \hyperref[nt:H]{p.~\pageref*{nt:H}}\\
+$\mu_\tau$ & limit position distribution & \hyperref[sec:statements]{\S\ref*{sec:statements}} & \hyperref[nt:mu]{p.~\pageref*{nt:mu}}\\
+$c(\tau)$ & limit of $\mathbb E\,C(\lfloor\tau N\rfloor)/N$ & \hyperref[sec:statements]{\S\ref*{sec:statements}} & \hyperref[nt:c]{p.~\pageref*{nt:c}}\\
+$P_f$ & large size limit of $P_{N,f}$ & \hyperref[sec:statements]{\S\ref*{sec:statements}} & \hyperref[nt:Pf]{p.~\pageref*{nt:Pf}}\\
+$g_f(\tau)$ & integral of $f$ against $\mu_\tau$ & \hyperref[sec:statements]{\S\ref*{sec:statements}} & \hyperref[nt:gf]{p.~\pageref*{nt:gf}}\\
+$d_t$ & product of the first $t$ numbers $\rho_j$, the amplitude at the front & \hyperref[sec:statements]{\S\ref*{sec:statements}} & \hyperref[nt:dt]{p.~\pageref*{nt:dt}}\\
+$\mathsf V$ & unitary that rotates the computational basis to the Krylov basis & \hyperref[sec:numerics]{\S\ref*{sec:numerics}} & \hyperref[nt:Vdev]{p.~\pageref*{nt:Vdev}}\\
+$c_{kj}$ & contribution of eigenvector $j$ to $a_k(0)$ & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[nt:ckj]{p.~\pageref*{nt:ckj}}\\
+$Q_{jl}$ & coefficient of the frequency $\theta_j-\theta_l$ in $C_f$ & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[nt:Q]{p.~\pageref*{nt:Q}}\\
+$\nu(h)$ & functional collecting the off diagonal terms & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[nt:nu]{p.~\pageref*{nt:nu}}\\
+$B$ & set of positions & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[nt:B]{p.~\pageref*{nt:B}}\\
+$\mathsf P_m$, $\mathcal K_m$ & projection on, and span of, the first $m$ Krylov vectors & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[nt:Pm]{p.~\pageref*{nt:Pm}}\\
+$S_m(t)$ & weight of $U^t\psi$ at positions at least $m$ & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[nt:Sm]{p.~\pageref*{nt:Sm}}\\
+$b_m$ & reversed orthogonal polynomial vector at step $m$ & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[nt:bm]{p.~\pageref*{nt:bm}}\\
+$r$ & resolvent parameter in $(0,1)$ & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:r]{p.~\pageref*{nt:r}}\\
+$G_k$ & resolvent amplitude on $e_k$ & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:G]{p.~\pageref*{nt:G}}\\
+$\mu$ & spectral measure of $(U,\psi)$ & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:spec]{p.~\pageref*{nt:spec}}\\
+$\alpha_j$ & Verblunsky coefficients & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\
+$\rho_j$ & $(1-\lvert\alpha_j\rvert^2)^{1/2}$, a hopping factor & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:rho]{p.~\pageref*{nt:rho}}\\
+$\varphi_k$, $\varphi_k^*$ & orthonormal polynomials and their reversals & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:varphi]{p.~\pageref*{nt:varphi}}\\
+$\chi_j$, $\chi_0$ & Schur functions & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:chi]{p.~\pageref*{nt:chi}}\\
+$g_j$ & Schur function evaluated at $r$, times $r$ & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:g]{p.~\pageref*{nt:g}}\\
+$\cR[h]$ & integral of $h$ against the resolvent kernel & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:Ie]{p.~\pageref*{nt:Ie}}\\
+$I_n$, $J_n$, $d_n$ & resolvent transforms of the polynomials and their means & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:IJ]{p.~\pageref*{nt:IJ}}\\
+$x_j$ & squared modulus of $g_j$ & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:xj]{p.~\pageref*{nt:xj}}\\
+$\hat g_j$ & Schur variable before multiplication by $r$ & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:ghat]{p.~\pageref*{nt:ghat}}\\
+$\Phi_{N,k}$ & finite size form of $\Phi_\Lambda$ & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:PhiN]{p.~\pageref*{nt:PhiN}}\\
+$X_i$ & squared modulus of the chain at step $i$ & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:PhiN]{p.~\pageref*{nt:PhiN}}\\
+$Z_i$ & Markov chain in the disc driven by the coefficients & \hyperref[sec:resolvent]{\S\ref*{sec:resolvent}} & \hyperref[nt:Zi]{p.~\pageref*{nt:Zi}}\\
+$M$ & size of the auxiliary Haar unitary & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:M]{p.~\pageref*{nt:M}}\\
+$F_M$ & transform of the spectral measure at size $M$ & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:FM]{p.~\pageref*{nt:FM}}\\
+$K(\theta)$ & kernel of that transform & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:K]{p.~\pageref*{nt:K}}\\
+$\lambda$ & limit of $M(1-r^2)$ & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}\\
+$R$ & cut off in units of the mean spacing & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:R]{p.~\pageref*{nt:R}}\\
+$F^{\mathrm{in}}$, $F^{\mathrm{out}}$ & central part and tail of $F_M$ & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:Fio]{p.~\pageref*{nt:Fio}}\\
+$A$ & arc of angles outside the window & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:A]{p.~\pageref*{nt:A}}\\
+$p$ & integral of $K$ over that arc & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:parc]{p.~\pageref*{nt:parc}}\\
+$\kappa$ & squared modulus of one coefficient & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}\\
+$\Delta$ & one step increment of the chain & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:Delta]{p.~\pageref*{nt:Delta}}\\
+$\mathsf v$ & reciprocal of one minus the squared modulus, $1/(1-\lvert Z\rvert^2)$ & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:vsf]{p.~\pageref*{nt:vsf}}\\
+$B_s$ & real Brownian motion & \hyperref[sec:limits]{\S\ref*{sec:limits}} & \hyperref[nt:Bs]{p.~\pageref*{nt:Bs}}\\
+$\ell$ & Lipschitz constant of the test function & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:ell]{p.~\pageref*{nt:ell}}\\
+$\delta$ & width of the interval near one on which $f$ is constant & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:delta]{p.~\pageref*{nt:delta}}\\
+$\beta_m(t)$ & mean squared overlap of $U^t\psi$ with $b_m$ & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:betam]{p.~\pageref*{nt:betam}}\\
+$\eta_{u,N}$, $\eta_u$ & damped time measures of these overlaps and their limit & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:eta]{p.~\pageref*{nt:eta}}\\
+$J_m(z)$ & generating function of the overlaps & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:J]{p.~\pageref*{nt:J}}\\
+$\omega$ & frequency in the Fourier transform of $\eta_{u,N}$ & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:omega]{p.~\pageref*{nt:omega}}\\
+$\Gamma_u(\omega)$ & limit of that Fourier transform & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:Gamma]{p.~\pageref*{nt:Gamma}}\\
+$L_i$ & logarithm of the product of hopping factors & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:Li]{p.~\pageref*{nt:Li}}\\
+$L_s$ & continuum limit of $L_i$ & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:Ls]{p.~\pageref*{nt:Ls}}\\
+$\Xi$ & limit initial value of the chain & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:XiI]{p.~\pageref*{nt:XiI}}\\
+$J$ & limit variable at frequency zero & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:Jlim]{p.~\pageref*{nt:Jlim}}\\
+$J^\omega$ & limit variable at frequency $\omega$ & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:Jom]{p.~\pageref*{nt:Jom}}\\
+$W^\omega_s$ & noise seen by the rotated unitary & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:Wo]{p.~\pageref*{nt:Wo}}\\
+$\Xi_\omega$ & initial value from the shifted sine process & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:Xio]{p.~\pageref*{nt:Xio}}\\
+$\Psi$ & the map from initial value and noise to $J$ & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:Psi]{p.~\pageref*{nt:Psi}}\\
+$g_N(\tau)$ & average of the test function at the rescaled time, $\mathbb E\,C_f(\lfloor\tau N\rfloor)$ & \hyperref[sec:continuity]{\S\ref*{sec:continuity}} & \hyperref[nt:gN]{p.~\pageref*{nt:gN}}\\
+\end{longtable}}
